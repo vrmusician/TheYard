@@ -15,9 +15,9 @@
     if (handled.has(element)) return;
     handled.add(element);
     const center = vector(element, "center", "25 0 25");
-    const radiusValue = Number(element.getAttribute("radius") || 80);
+    const radiusValue = Number(element.getAttribute("radius") || 45);
     const radius = Number.isFinite(radiusValue) ? Math.max(10, radiusValue) : 80;
-    const countValue = Number(element.getAttribute("stars") || 96);
+    const countValue = Number(element.getAttribute("stars") || 144);
     const starCount = Number.isFinite(countValue) ? Math.max(0, Math.min(180, Math.floor(countValue))) : 96;
     const centerVector = new BS.Vector3(...center);
 
@@ -34,7 +34,7 @@
       thetaLength: Math.PI / 2
     }));
     await dome.AddComponent(new BS.Material({
-      color: new BS.Vector4(0.008, 0.018, 0.075, 1),
+      color: new BS.Vector4(0.035, 0.075, 0.24, 1),
       side: BS.MaterialSide.Double
     }));
 
@@ -45,16 +45,16 @@
       return seed / 4294967296;
     };
     const starColors = [
-      new BS.Vector4(0.92, 0.96, 1, 1),
-      new BS.Vector4(0.66, 0.79, 1, 1),
-      new BS.Vector4(1, 0.86, 0.64, 1)
+      new BS.Vector4(1, 1, 1, 1),
+      new BS.Vector4(0.78, 0.88, 1, 1),
+      new BS.Vector4(1, 0.91, 0.72, 1)
     ];
     for (let index = 0; index < starCount; index++) {
       const yUnit = 0.025 + random() * 0.975;
       const azimuth = random() * Math.PI * 2;
       const ring = Math.sqrt(1 - yUnit * yUnit);
       const distance = radius - 0.45;
-      const size = 0.045 + random() * 0.055;
+      const size = 0.12 + random() * 0.12;
       const star = new BS.GameObject({
         name: `Night Sky Star ${index + 1}`,
         localPosition: new BS.Vector3(
