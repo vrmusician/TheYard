@@ -73,9 +73,19 @@
     console.info(`[night-sky-dome] Created a ${radius} m dome with ${starCount} stars at ${center.join(" ")}.`);
   }
 
-  window.addEventListener("bs-loaded", () => {
+  function start() {
+    if (!window.BS) return;
+    const scene = (BS.Scene || BS.BanterScene).GetInstance();
+    const createDome = () => {
     document.querySelectorAll('bs-snippet[name="castle-night-sky"]').forEach(element => {
       build(element).catch(error => console.error("[night-sky-dome] Setup failed:", error));
     });
-  });
+    };
+    if (scene.unityLoaded) createDome();
+    else scene.On("unity-loaded", createDome);
+  }
+
+  // External snippet scripts can arrive after bs-loaded has already fired.
+  if (window.BS) start();
+  else window.addEventListener("bs-loaded", start, { once: true });
 })();
